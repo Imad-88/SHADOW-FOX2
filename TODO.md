@@ -1,0 +1,7 @@
+- [x] Create index.html with header, category nav, product grid
+- [x] Create styles.css for basic styling
+- [x] Create products.js with 15 product objects
+- [x] Create script.js to load and filter products
+- [x] Update UI/UX: modern styling, animations, change "All" to "Home", add "Add to Cart"
+- [x] Add login/signup modal before accessing the website
+- [x] Add user profile and purchase history like Flipkart

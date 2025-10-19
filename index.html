@@ -1,0 +1,86 @@
+u<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIMP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>TRIMP</h1>
+            <p id="welcome-message" style="display: none;"></p>
+        </div>
+        <div class="header-right">
+            <button id="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button id="profile-btn"><i class="fas fa-user"></i> Profile</button>
+            <button id="cart-btn"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</button>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+    <nav>
+        <button data-category="all"><i class="fas fa-home"></i> Home</button>
+        <button data-category="electronics"><i class="fas fa-laptop"></i> Electronics</button>
+        <button data-category="sports"><i class="fas fa-futbol"></i> Sports</button>
+        <button data-category="kids"><i class="fas fa-child"></i> Kids Wear</button>
+        <button data-category="mens"><i class="fas fa-tshirt"></i> Mens Wear</button>
+    </nav>
+    <!-- Login/Signup Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="tab">
+                <button class="tablinks active" onclick="openTab(event, 'login')">Login</button>
+                <button class="tablinks" onclick="openTab(event, 'signup')">Sign Up</button>
+            </div>
+            <div id="login" class="tabcontent active">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+            <div id="signup" class="tabcontent">
+                <h2>Sign Up</h2>
+                <form id="signup-form">
+                    <input type="text" id="signup-name" placeholder="Name" required>
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content profile-modal">
+            <span class="close">&times;</span>
+            <h2>My Profile</h2>
+            <div id="profile-info"></div>
+            <h3>Purchase History</h3>
+            <div id="purchase-history"></div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close">&times;</span>
+            <h2>My Cart</h2>
+            <div id="cart-items"></div>
+            <button id="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <main id="main-content" style="display: none;">
+        <div id="products" class="product-grid"></div>
+    </main>
+    <div id="notification" class="notification"></div>
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
